@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Space Mechanics — STFC Galaxy Mining Atlas &amp; Route Planner</title>
+  <link rel="stylesheet" href="https://deepspacemechanics.github.io/assets/dsm-shared.css" />
+  <style>
+    :root {
+      --bg-main: #0B0F17;
+      --bg-card: #131A26;
+      --bg-card-hover: #182233;
+      --bg-input: #0E1420;
+      --border: #243044;
+      --text-primary: #E6EDF3;
+      --text-secondary: #94A3B8;
+      --accent-cyan: #56B4D3;
+      --accent-amber: #E5A952;
+      --accent-green: #5CB88A;
+      --accent-red: #E06C75;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      padding: 16px 16px 52px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 780px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: rgba(86, 180, 211, 0.16);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-pill {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .preset-pill.active {
+      background: rgba(86, 180, 211, 0.18);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .toggle-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-cyan);
+    }
+
+    .mining-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .mine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+
+    .mine-card:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .mine-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .grade-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(86, 180, 211, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.4);
+    }
+
+    .reach-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .reach-ok {
+      background: rgba(92, 184, 138, 0.14);
+      color: var(--accent-green);
+      border: 1px solid rgba(92, 184, 138, 0.4);
+    }
+
+    .reach-crew {
+      background: rgba(229, 169, 82, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(229, 169, 82, 0.4);
+    }
+
+    .reach-locked {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .mine-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .mine-meta {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .ship-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ship-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(229, 169, 82, 0.12);
+      color: var(--accent-amber);
+      border: 1px solid rgba(229, 169, 82, 0.38);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ship-chip:hover {
+      background: rgba(229, 169, 82, 0.22);
+    }
+
+    .detail-list {
+      list-style: none;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .detail-list strong {
+      color: var(--text-primary);
+    }
+
+    .warn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .warn-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .tip-box {
+      background: var(--bg-input);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-link {
+      color: var(--accent-cyan);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mini-link:hover {
+      text-decoration: underline;
+    }
+
+    .dsm-discord-row {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dsm-discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(86, 180, 211, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.5);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .dsm-discord-btn:hover {
+      background: rgba(86, 180, 211, 0.26);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .kpi-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .kpi-val.amber {
+      color: var(--accent-amber);
+    }
+
+    .kpi-val.green {
+      color: var(--accent-green);
+    }
+
+    .alert-info {
+      background: rgba(86, 180, 211, 0.1);
+      border: 1px solid rgba(86, 180, 211, 0.35);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .footer-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .footer-pill.kofi {
+      color: var(--accent-amber);
+      border-color: rgba(229, 169, 82, 0.45);
+      background: rgba(229, 169, 82, 0.1);
+    }
+
+    .disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="dsmNavHost"></div>
+
+    <header>
+      <div class="eyebrow">Star Trek Fleet Command &bull; Galaxy Resource Guide</div>
+      <h1>STFC Galaxy Mining Atlas &amp; Route Planner</h1>
+      <p class="lead">
+        Find where every 1&#9733;&ndash;7&#9733; material and specialty resource is mined across the galaxy, match the best survey hull and bridge crew, check warp reachability, and share routes in one click.
+      </p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-atlas">1. Galaxy Mining Atlas</button>
+      <button type="button" class="tab-btn" data-tab="tab-opc">2. OPC Safe Timer &amp; Crew Quick-Ref</button>
+    </div>
+
+    <!-- TAB 1: GALAXY MINING ATLAS -->
+    <section id="tab-atlas" class="tab-panel active">
+      <div class="card">
+        <h2>Filter Galaxy Mining Zones</h2>
+        <p class="card-sub">Synced with your top-bar <strong>My Ops</strong> level. Enter your miner&rsquo;s max warp range to highlight reachable systems.</p>
+
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset-pill active" data-preset="all">All Galaxy Mining (16)</button>
+          <button type="button" class="preset-pill" data-preset="my-ops">Best for My Ops</button>
+          <button type="button" class="preset-pill" data-preset="fkr">G3&ndash;G7 Faction Materials</button>
+          <button type="button" class="preset-pill" data-preset="latinum">Latinum &amp; C-Lat</button>
+          <button type="button" class="preset-pill" data-preset="specialty">Isogen, Transogen &amp; Specialty</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="filterCategory">Resource Category</label>
+            <select id="filterCategory">
+              <option value="all">All Categories</option>
+              <option value="Standard Materials">Standard Materials (1&#9733;&ndash;7&#9733;)</option>
+              <option value="Base Resources">Base Resources (Parsteel/Trit/Dil)</option>
+              <option value="Specialty Loops">Specialty Loops</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterGrade">Grade / Star Tier</label>
+            <select id="filterGrade">
+              <option value="all">All Grades</option>
+              <option value="1">1&#9733; (G1)</option>
+              <option value="2">2&#9733; (G2)</option>
+              <option value="3">3&#9733; (G3 / Isogen / Mycelium)</option>
+              <option value="4">4&#9733; (G4 / C-Lat / Delta / Thermian)</option>
+              <option value="5">5&#9733; (G5 / Transogen)</option>
+              <option value="6">6&#9733; (G6 Sigma)</option>
+              <option value="7">7&#9733; (G7 Veil &amp; Margins)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="maxWarpInput">My Max Ship Warp</label>
+            <input type="number" id="maxWarpInput" min="1" max="5000" value="320" />
+          </div>
+          <div class="field">
+            <label for="searchInput">Search Resource, Ship or System</label>
+            <input type="text" id="searchInput" placeholder="e.g., Hydra, Isogen, Tarna, Veil..." />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-check">
+            <input type="checkbox" id="warpCrewToggle" checked />
+            Include +10 Warp Crew Reach (Scotty / Grush / Ghrush)
+          </label>
+          <span id="resultCounter">Showing 16 mining zones</span>
+        </div>
+      </div>
+
+      <div class="mining-grid" id="miningGrid"></div>
+    </section>
+
+    <!-- TAB 2: OPC SAFE TIMER & CREW QUICK-REF -->
+    <section id="tab-opc" class="tab-panel">
+      <div class="card">
+        <h2>Universal Miner OPC &amp; Zero-Node Timer</h2>
+        <p class="card-sub">Works for any surveyor (G3&ndash;G7 Faction Miners, <em>Meridian</em>, <em>Serene Squall</em>, <em>D&rsquo;Vor Feesha</em>, or <em>Aphelion</em>) so you reset before going Over Protected Cargo (OPC).</p>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="opcRate">Mining Rate (Units / Hour)</label>
+            <input type="number" id="opcRate" min="1" value="120000" />
+          </div>
+          <div class="field">
+            <label for="opcProtected">Protected Cargo Limit</label>
+            <input type="number" id="opcProtected" min="1" value="280000" />
+          </div>
+          <div class="field">
+            <label for="opcTotalCargo">Total Cargo Capacity</label>
+            <input type="number" id="opcTotalCargo" min="1" value="850000" />
+          </div>
+          <div class="field">
+            <label for="opcNodeSize">Target Node Size</label>
+            <input type="number" id="opcNodeSize" min="1" value="600000" />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Safe Reset (Hits OPC)</div>
+            <div class="kpi-val amber" id="resOpcTime">2h 20m</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Time to Full Cargo</div>
+            <div class="kpi-val" id="resFullTime">7h 05m</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Time to Zero Node</div>
+            <div class="kpi-val green" id="resZeroTime">5h 00m</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Unprotected at Node Zero</div>
+            <div class="kpi-val" id="resRiskUnits">320,000</div>
+          </div>
+        </div>
+
+        <div class="alert-info" id="opcAdvice"></div>
+
+        <div class="dsm-discord-row">
+          <button type="button" class="dsm-discord-btn" onclick="copyOpcDiscord()">Copy Miner Reset Timer for Discord</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quick Crew Cheat Sheet by Resource</h2>
+        <ul class="detail-list">
+          <li><strong>G1&ndash;G3 Ore / Gas / Crystal:</strong> Match Captain to resource &mdash; <strong>T&rsquo;Pring</strong> (Gas), <strong>Stonn</strong> (Ore), <strong>Barot</strong> (Crystal) + the other two on the bridge.</li>
+          <li><strong>G4&ndash;G7 Surveyors &amp; Thermian:</strong> <strong>3 of 11 (C) + 4 of 11 + 11 of 11</strong> (Unimatrix Twelve) for fast mining speed and protected cargo scaling.</li>
+          <li><strong>Raw &amp; Concentrated Latinum:</strong> <strong>Arrock (C) + Quark + 10 of 11</strong> for speed, or <strong>Quark (C) + T&rsquo;Pring + 1 of 11</strong> for protected cargo (keep <strong>Fess</strong> off the bridge).</li>
+          <li><strong>Territory Isogen:</strong> <strong>T&rsquo;Pring (C) + Stonn + Barot</strong> on <em>Meridian</em> + <strong>Dupont</strong> &amp; <strong>Tuvok</strong> below deck.</li>
+          <li><strong>Transogen:</strong> <strong>SNW D&rsquo;Chok (C)</strong> + overall mining speed officers on <em>Serene Squall</em>.</li>
+          <li><strong>Augment Data:</strong> <strong>Joaquin (C) + Otto + T&rsquo;Pring</strong> on <em>Botany Bay</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a class="footer-pill kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 G4&ndash;G7 Companion Pack (v2.0)</a>
+        <a class="footer-pill kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Fuel the Warp Core on Ko-fi</a>
+        <a class="footer-pill" href="https://discord.gg/upHc2eefc" target="_blank" rel="noopener noreferrer">Discord Community</a>
+        <a class="footer-pill" href="https://deepspacemechanics.github.io/">All Free STFC Tools</a>
+        <a class="footer-pill" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">1&#9733;&ndash;7&#9733; Ship Atlas</a>
+        <a class="footer-pill" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Briefings</a>
+      </div>
+      <p class="disclaimer">
+        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://deepspacemechanics.github.io/assets/dsm-shared.js"></script>
+  <script>DSM.renderNav("dsmNavHost", "mining");</script>
+  <script>
+    var FALLBACK_MINING = {"version": "1.0.0", "updated": "2026-12-09", "resources": [{"id": "g1-mat", "name": "1★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "1★ (G1)", "gradeNum": 1, "opsMin": 5, "opsMax": 15, "levelRange": "Lv 5–14", "warpMin": 5, "warpMax": 12, "bestShips": [{"name": "ECS Fortunate", "id": "ecs-fortunate", "note": "Starter miner (Ops 5+)"}, {"name": "Envoy", "id": "envoy", "note": "Upgrade at Ops 14+"}], "crewSpeed": "T'Pring (C) + Stonn + Barot (or Cadet Scotty for warp reach)", "crewProtected": "T'Pring (C) + Joaquin + Cadet Uhura", "nodeSize": "3,000 – 12,000", "richNode": "None (Standard nodes)", "spaceType": "Starter Neutral Space", "systems": ["Elona (Lv 6, W5)", "Rator (Lv 8, W6)", "Zaurak (Lv 10, W8)", "Kepler-018 (Lv 12, W10)", "Astrida (Lv 14, W12)"], "badges": ["Starter Space", "Zero Entry Req"], "tip": "Use 1★ mining primarily for early station and research tutorials; transition to 2★ and 3★ nodes as soon as Ops 14–18 unlocks."}, {"id": "g2-mat", "name": "2★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "2★ (G2)", "gradeNum": 2, "opsMin": 14, "opsMax": 24, "levelRange": "Lv 15–24", "warpMin": 12, "warpMax": 20, "bestShips": [{"name": "Envoy", "id": "envoy", "note": "Core G2 workhorse (Ops 14+)"}, {"name": "NorthStar", "id": "northstar", "note": "Fast node clearer (Ops 18+)"}], "crewSpeed": "T'Pring (C) + Stonn + Barot", "crewProtected": "T'Pring (C) + Joaquin + 1 of 11", "nodeSize": "15,000 – 45,000", "richNode": "None (Standard nodes)", "spaceType": "Neutral & Early FKR Border", "systems": ["Opla (Lv 15, W12)", "Lempo (Lv 17, W14)", "Deneva (Lv 19, W16)", "Rigel (Lv 21, W18)", "Azha (Lv 23, W20)"], "badges": ["FKR Border", "Zero Entry Req"], "tip": "Keep your Envoy upgraded through Tier 7 so it can reach Warp 20 nodes and later scrap cleanly for 3★ parts."}, {"id": "g3-mat", "name": "3★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "3★ (G3)", "gradeNum": 3, "opsMin": 25, "opsMax": 40, "levelRange": "Lv 25–39", "warpMin": 24, "warpMax": 65, "bestShips": [{"name": "U.S.S. Antares", "id": "uss-antares", "note": "Best 3★ Gas (Ops 30+)"}, {"name": "K'Vort", "id": "kvort", "note": "Best 3★ Crystal (Ops 30+)"}, {"name": "Valkis", "id": "valkis", "note": "Best 3★ Ore (Ops 30+)"}, {"name": "NorthStar", "id": "northstar", "note": "Fast bridge miner (Ops 18–29)"}], "crewSpeed": "Match Captain to Node: T'Pring (Gas), Stonn (Ore), Barot (Crystal)", "crewProtected": "Joaquin (C) + T'Pring + 1 of 11 (or Dupont below deck)", "nodeSize": "50,000 – 250,000", "richNode": "Higher-capacity nodes in Lv 35–39 systems", "spaceType": "Federation / Klingon / Romulan Space", "systems": ["Groombridge (Lv 26, W24)", "Beta Penthe (Lv 28, W28)", "Risa (Lv 30, W32)", "Narendra (Lv 33, W40)", "Vendikar (Lv 36, W50)", "Cheron (Lv 38, W60)", "Toron (Lv 39, W65)"], "badges": ["FKR Space", "RoE Hotspot"], "tip": "Match your faction surveyor to the resource (Antares = Gas, K'Vort = Crystal, Valkis = Ore) for the massive class mining bonus."}, {"id": "g4-mat", "name": "4★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "4★ (G4)", "gradeNum": 4, "opsMin": 40, "opsMax": 50, "levelRange": "Lv 40–50", "warpMin": 75, "warpMax": 185, "bestShips": [{"name": "U.S.S. Hydra", "id": "uss-hydra", "note": "Best 4★ Gas (Ops 41+)"}, {"name": "B'Chor", "id": "bchor", "note": "Best 4★ Crystal (Ops 41+)"}, {"name": "Vorta Vor", "id": "vorta-vor", "note": "Best 4★ Ore (Ops 41+)"}], "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (Unimatrix Twelve)", "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Dupont & Tuvok below deck", "nodeSize": "300,000 – 1,200,000", "richNode": "Large Deep Space nodes in Lv 46–50 systems", "spaceType": "Deep Space FKR", "systems": ["Sorenle (Lv 41, W75)", "Pella (Lv 43, W90)", "Lorillia (Lv 45, W110)", "Solon (Lv 46, W125)", "B'Moth (Lv 48, W150)", "Gorgon (Lv 49, W165)", "Morska (Lv 50, W185)"], "badges": ["Deep Space", "FKR Space"], "tip": "Prioritize your 4★ Faction Surveyor's Warp Drive early so you can reach Lv 46+ Deep Space systems where nodes are less crowded."}, {"id": "g5-mat", "name": "5★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "5★ (G5)", "gradeNum": 5, "opsMin": 51, "opsMax": 60, "levelRange": "Lv 51–60", "warpMin": 210, "warpMax": 540, "bestShips": [{"name": "Nova", "id": "nova", "note": "Early G5 bridge miner (Ops 52+)"}, {"name": "U.S.S. Beatty", "id": "uss-beatty", "note": "Best 5★ Gas (Ops 58+)"}, {"name": "Mow'ga", "id": "mowga", "note": "Best 5★ Crystal (Ops 58+)"}, {"name": "Vrax", "id": "vrax", "note": "Best 5★ Ore (Ops 58+)"}], "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (or Resource Captain + 4/11 + 11/11)", "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Tuvok & Dupont below deck", "nodeSize": "1,500,000 – 6,000,000", "richNode": "High-yield G5 nodes in Lv 56–60 systems", "spaceType": "G5 Deep Space FKR", "systems": ["Sullis (Lv 51, W210)", "Buhari (Lv 53, W250)", "Axo'Tee (Lv 55, W310)", "Sadell (Lv 56, W360)", "Tholia (Lv 58, W440)", "Romii (Lv 60, W540)"], "badges": ["G5 Space", "FKR Space"], "tip": "Nova carries Ops 52–57 mining smoothly before your Ops 58 faction surveyors (Beatty, Mow'ga, Vrax) unlock."}, {"id": "g6-mat", "name": "6★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "6★ (G6)", "gradeNum": 6, "opsMin": 61, "opsMax": 70, "levelRange": "Lv 61–70", "warpMin": 600, "warpMax": 1350, "bestShips": [{"name": "Selkie", "id": "selkie", "note": "Early G6 bridge miner (Ops 61+)"}, {"name": "U.S.S. Newgrange", "id": "uss-newgrange", "note": "Best 6★ Gas (Ops 68+)"}, {"name": "Grishnar", "id": "grishnar", "note": "Best 6★ Crystal (Ops 68+)"}, {"name": "Divitae", "id": "divitae", "note": "Best 6★ Ore (Ops 68+)"}], "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11", "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Max Protected Cargo below deck", "nodeSize": "8,000,000 – 25,000,000", "richNode": "Sigma G6 nodes", "spaceType": "Sigma / G6 FKR Space", "systems": ["Sigma Frontier (Lv 61, W600)", "Khitomer Sigma (Lv 64, W820)", "Vulcan Sigma (Lv 67, W1080)", "Rator Sigma (Lv 70, W1350)"], "badges": ["Sigma Space", "G6 Refinery"], "tip": "Keep Selkie tiering alongside your G6 Sigma refinery pulls until Ops 68 faction surveyors take over."}, {"id": "g7-mat", "name": "7★ Ore, Gas & Crystal", "category": "Standard Materials", "grade": "7★ (G7)", "gradeNum": 7, "opsMin": 71, "opsMax": 80, "levelRange": "Lv 71–80", "warpMin": 1500, "warpMax": 2400, "bestShips": [{"name": "Aphelion", "id": "aphelion", "note": "Official G7 Rare Survey (Ops 71+)"}], "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11", "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Tuvok & Dupont below deck", "nodeSize": "30,000,000+", "richNode": "The Veil & The Margins high-capacity nodes", "spaceType": "The Veil & The Margins (G7)", "systems": ["The Veil Border (Lv 71, W1500)", "The Veil Core (Lv 75, W1900)", "The Margins Frontier (Lv 78, W2200)", "The Margins Deep (Lv 80, W2400)"], "badges": ["The Veil: Ship-Only Entry", "No Station Housing in Veil"], "tip": "The Veil has no station housing and can only be entered by ships via Galaxy View—check protected cargo before overnight runs."}, {"id": "base-rss", "name": "Parsteel, Tritanium & Dilithium", "category": "Base Resources", "grade": "Base RSS", "gradeNum": 0, "opsMin": 5, "opsMax": 80, "levelRange": "Lv 5–60", "warpMin": 5, "warpMax": 400, "bestShips": [{"name": "ECS Horizon", "id": "ecs-horizon", "note": "Dedicated early Dilithium/RSS (Ops 24+)"}, {"name": "Envoy", "id": "envoy", "note": "Early Tritanium & Parsteel (Ops 14+)"}, {"name": "U.S.S. Hydra / B'Chor / Vorta Vor", "id": "uss-hydra", "note": "High-capacity G4+ surveyors"}], "crewSpeed": "Stonn (C) + T'Pring + Barot (or K'Bisch for Dilithium)", "crewProtected": "Joaquin (C) + T'Pring + Dupont below deck", "nodeSize": "10,000 – 50,000,000+", "richNode": "Deep Space Dilithium & Tritanium nodes", "spaceType": "Neutral & FKR Space", "systems": ["Astrida (Parsteel/Trit, W12)", "Deneva (Dilithium, W16)", "Groombridge (Lv 26, W24)", "Lorillia (Deep Space RSS, W110)"], "badges": ["Station & Research RSS", "Zero Entry Req"], "tip": "Dilithium nodes start around Level 20; use high-warp surveyors in Deep Space when station generators fall behind."}, {"id": "raw-lat", "name": "Raw Latinum", "category": "Specialty Loops", "grade": "Standard / Rich", "gradeNum": 3, "opsMin": 23, "opsMax": 45, "levelRange": "Lv 23–35", "warpMin": 18, "warpMax": 45, "bestShips": [{"name": "Ferengi D'Vor", "id": "dvor", "note": "Essential Latinum miner (Ops 23+)"}], "crewSpeed": "Arrock (C) + Quark + 10 of 11", "crewProtected": "Quark (C) + T'Pring + 1 of 11 (Keep Fess OFF bridge)", "nodeSize": "25,000 – 75,000", "richNode": "1 Rich 2x-rate node per Latinum system", "spaceType": "Neutral & Mid-FKR Space", "systems": ["Barnard's Star (Lv 23, W18)", "Yoria-3 (Lv 27, W25)", "Kito (Lv 30, W32)", "Imra (Lv 33, W38)", "Suliban (Lv 35, W45)"], "badges": ["1 Rich 2x Node", "RoE Hotspot"], "tip": "Never put Fess on the bridge if your server hunts OPC—his ability shrinks Protected Cargo. Tier your D'Vor to T6–T9 for D'Vor Feesha."}, {"id": "c-lat", "name": "Concentrated Latinum (C-Lat)", "category": "Specialty Loops", "grade": "4★ Specialty", "gradeNum": 4, "opsMin": 35, "opsMax": 80, "levelRange": "Lv 36–55", "warpMin": 38, "warpMax": 320, "bestShips": [{"name": "D'Vor Feesha", "id": "dvor-feesha", "note": "Unlocked via D'Vor T6–T9 scrap (Ops 35+)"}], "crewSpeed": "Arrock (C) + Quark + 10 of 11", "crewProtected": "Quark (C) + T'Pring + 1 of 11 (Avoid Fess)", "nodeSize": "60,000 – 987,840", "richNode": "7 standard + 1 Rich 2x node per system (25 systems total)", "spaceType": "25 Concentrated Latinum Systems", "systems": ["Zaurak C-Lat (Lv 36, W38)", "Mid-Tier C-Lat (Lv 41–43, W70–80)", "Deep C-Lat (Lv 44–49, W110–160)", "G5 C-Lat (Lv 51–53, W205–255)", "Tarna (Lv 55, W320)"], "badges": ["Requires C-Lat Scanners Research", "22h Refinery Loop"], "tip": "Use our dedicated Concentrated Latinum Planner for exact OPC reset timers across all 25 systems up to Tarna."}, {"id": "isogen", "name": "Raw Isogen (1★, 2★ & 3★)", "category": "Specialty Loops", "grade": "1★–3★ Isogen", "gradeNum": 3, "opsMin": 25, "opsMax": 80, "levelRange": "Territory Tier 1–3", "warpMin": 25, "warpMax": 120, "bestShips": [{"name": "Meridian", "id": "meridian", "note": "Dedicated Isogen miner (Ops 25+)"}], "crewSpeed": "T'Pring (C) + Stonn + Barot (with Meridian refits)", "crewProtected": "Joaquin (C) + T'Pring + 1 of 11 + Dupont below deck", "nodeSize": "100,000 – 2,500,000+", "richNode": "Tier 3 Origin / Core territories hold 3★ Isogen", "spaceType": "Alliance Territory Capture Space", "systems": ["Tier 1 Territory (1★ Isogen, W25+)", "Tier 2 Territory (2★ Isogen, W45+)", "Tier 3 Core Territory (3★ Isogen, W80+)"], "badges": ["Territory Control Required", "Services & Research"], "tip": "Isogen nodes can only be mined when your alliance holds the territory (or during open takeover windows). Refines into Iso-Resin & Iso-Emulsion."}, {"id": "transogen", "name": "Transogen (3★–6★)", "category": "Specialty Loops", "grade": "3★–6★ (C/U/R)", "gradeNum": 5, "opsMin": 30, "opsMax": 80, "levelRange": "Lv 30–65", "warpMin": 30, "warpMax": 700, "bestShips": [{"name": "Serene Squall", "id": "serene-squall", "note": "Dedicated Transogen miner (Ops 30+)"}], "crewSpeed": "SNW D'Chok (C) + overall mining speed officers", "crewProtected": "SNW D'Chok (C) + Joaquin + T'Pring + Dupont below deck", "nodeSize": "150,000 – 5,000,000+", "richNode": "Higher-grade Uncommon & Rare Transogen pockets", "spaceType": "Transogen Frontier Systems", "systems": ["3★ Transogen Systems (Lv 30–39)", "4★ Transogen Systems (Lv 40–50)", "5★ Transogen Systems (Lv 51–60)", "6★ Transogen Systems (Lv 61+)"], "badges": ["Transogen Frontier", "Artifact & Exocomp Loop"], "tip": "Match system grade to your Serene Squall tier so you pull Common, Uncommon, and Rare Transogen for daily refinery bundles."}, {"id": "mycelium", "name": "Mycelium Spores", "category": "Specialty Loops", "grade": "Spore Loop", "gradeNum": 3, "opsMin": 21, "opsMax": 80, "levelRange": "Lv 21–45", "warpMin": 20, "warpMax": 95, "bestShips": [{"name": "U.S.S. Discovery", "id": "uss-discovery", "note": "Required for Mycelium nodes (Ops 21+)"}], "crewSpeed": "Paul Stamets (C) + Hugh Culber + Sylvia Tilly", "crewProtected": "Paul Stamets (C) + Joaquin + T'Pring", "nodeSize": "12,000 – 80,000", "richNode": "Higher-level Mycelial systems yield faster spore rates", "spaceType": "Mycelial Network Systems", "systems": ["Mycelial Border (Lv 21, W20)", "Mycelial Mid-Zone (Lv 30, W40)", "Mycelial Deep Zone (Lv 40+, W85)"], "badges": ["Discovery Exclusive", "Instant Jump Fuel"], "tip": "Fuels Discovery's instant Summon/Jump ability and weekly Anomalous Phenomena refinery pulls."}, {"id": "augment-data", "name": "Corrupted & Decoded Data", "category": "Specialty Loops", "grade": "Augment Data", "gradeNum": 2, "opsMin": 18, "opsMax": 60, "levelRange": "Lv 18–38", "warpMin": 15, "warpMax": 55, "bestShips": [{"name": "Botany Bay", "id": "botany-bay", "note": "Dedicated Augment Data miner (Ops 18+)"}], "crewSpeed": "Joaquin (C) + Otto + T'Pring", "crewProtected": "Joaquin (C) + Otto + 1 of 11", "nodeSize": "18,000 – 120,000", "richNode": "Decoded Data nodes in deeper Augment systems", "spaceType": "Augment Space", "systems": ["Yarda (Corrupted, Lv 18, W15)", "P'Jem Augment (Corrupted, Lv 24, W24)", "Kati (Decoded, Lv 30, W36)", "Rainsford (Decoded, Lv 36, W50)"], "badges": ["Augment Hostile Aggro", "Independent Archive Loop"], "tip": "Expect automatic hostile spawns in Augment space—use Joaquin as Captain to maximize data mining speed and cargo protection."}, {"id": "anomaly-samples", "name": "Anomaly Samples (Standard & Chaotic)", "category": "Specialty Loops", "grade": "Delta Loop", "gradeNum": 4, "opsMin": 34, "opsMax": 80, "levelRange": "Lv 34–54", "warpMin": 40, "warpMax": 240, "bestShips": [{"name": "U.S.S. Voyager", "id": "uss-voyager", "note": "Dedicated Delta Quadrant miner (Ops 34+)"}], "crewSpeed": "Chakotay / Neelix / Tuvok (Voyager mining synergy) or 3/11 + 4/11 + 11/11", "crewProtected": "Tuvok (C) + Joaquin + 1 of 11", "nodeSize": "40,000 – 350,000", "richNode": "Chaotic Anomaly nodes in deeper Delta systems", "spaceType": "Delta Quadrant", "systems": ["Delta Entry (Standard, Lv 34, W40)", "Hirogen Sector (Standard/Chaotic, Lv 42, W95)", "Species 8472 Border (Chaotic, Lv 50+, W190)"], "badges": ["Delta Quadrant", "Voyager Refinery"], "tip": "Pair Anomaly mining with Voyager hostile summons in the same Delta Quadrant trip to save warp tokens."}, {"id": "trellium", "name": "Raw Trellium-A & Trellium-D", "category": "Specialty Loops", "grade": "Thermian Loop", "gradeNum": 4, "opsMin": 40, "opsMax": 80, "levelRange": "Lv 40–60", "warpMin": 75, "warpMax": 420, "bestShips": [{"name": "NSEA Protector", "id": "nsea-protector", "note": "Dedicated Thermian miner (Ops 40+)"}], "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (or Jason Nesmith / Thermian synergy)", "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Dupont below deck", "nodeSize": "80,000 – 1,000,000", "richNode": "Trellium-D nodes in higher-tier Thermian systems", "spaceType": "Thermian / NSEA Space", "systems": ["Thermian Border (Trellium-A, Lv 40, W75)", "Thermian Core (Trellium-A/D, Lv 48, W160)", "Deep Thermian (Trellium-D, Lv 56+, W340)"], "badges": ["Thermian Space", "NSEA Protector Loop"], "tip": "Mine Trellium-A and Trellium-D in alternating runs to keep both Thermian refinery chest pulls running daily."}]};
+    var allResources = FALLBACK_MINING.resources;
+    var activePreset = "all";
+
+    function getCurrentOps() {
+      if (window.DSM && typeof window.DSM.getOps === "function") {
+        return Number(window.DSM.getOps()) || 52;
+      }
+      return 52;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getReachStatus(item, maxWarp, crewBonus) {
+      var effectiveWarp = maxWarp + crewBonus;
+      if (maxWarp >= item.warpMin) {
+        return { cls: "reach-ok", label: "Reachable Now (W" + item.warpMin + "\u2013" + item.warpMax + ")" };
+      }
+      if (effectiveWarp >= item.warpMin) {
+        return { cls: "reach-crew", label: "Reachable w/ Warp Crew (W" + item.warpMin + ")" };
+      }
+      return { cls: "reach-locked", label: "Requires Warp " + item.warpMin + "+" };
+    }
+
+    function renderMiningGrid() {
+      var grid = document.getElementById("miningGrid");
+      var cat = document.getElementById("filterCategory").value;
+      var grade = document.getElementById("filterGrade").value;
+      var maxWarp = Number(document.getElementById("maxWarpInput").value) || 0;
+      var crewBonus = document.getElementById("warpCrewToggle").checked ? 10 : 0;
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var ops = getCurrentOps();
+
+      var filtered = allResources.filter(function (item) {
+        if (activePreset === "my-ops" && (ops < item.opsMin || ops > item.opsMax + 12)) return false;
+        if (activePreset === "fkr" && (item.category !== "Standard Materials" || item.gradeNum < 3)) return false;
+        if (activePreset === "latinum" && item.id !== "raw-lat" && item.id !== "c-lat") return false;
+        if (activePreset === "specialty" && item.category !== "Specialty Loops") return false;
+
+        if (cat !== "all" && item.category !== cat) return false;
+        if (grade !== "all" && String(item.gradeNum) !== grade) return false;
+
+        if (q) {
+          var hay = [
+            item.name,
+            item.grade,
+            item.spaceType,
+            item.crewSpeed,
+            item.systems.join(" "),
+            item.bestShips.map(function (s) { return s.name; }).join(" ")
+          ].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("resultCounter").textContent =
+        "Showing " + filtered.length + " of " + allResources.length + " mining zones (Ops " + ops + ")";
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">' +
+          'No mining zones match your current filters. Try switching the preset to <strong>All Galaxy Mining</strong> or clearing the search box.' +
+          "</div>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        var reach = getReachStatus(item, maxWarp, crewBonus);
+        var shipsHtml = item.bestShips.map(function (s) {
+          return (
+            '<a class="ship-chip" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=' +
+            encodeURIComponent(s.id) +
+            '" title="' + escapeHtml(s.note) + '">' +
+            escapeHtml(s.name) + " \u2197</a>"
+          );
+        }).join("");
+
+        var badgesHtml = item.badges.map(function (b) {
+          return '<span class="warn-tag">' + escapeHtml(b) + "</span>";
+        }).join("");
+
+        var extraToolLink = "";
+        if (item.id === "c-lat") {
+          extraToolLink = '<a class="mini-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Open C-Lat Timer \u2192</a>';
+        } else {
+          extraToolLink = '<a class="mini-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Compare Ships \u2192</a>';
+        }
+
+        return (
+          '<article class="mine-card">' +
+            "<div>" +
+              '<div class="mine-top">' +
+                '<span class="grade-pill">' + escapeHtml(item.grade) + " &bull; Ops " + item.opsMin + "+</span>" +
+                '<span class="reach-pill ' + reach.cls + '">' + escapeHtml(reach.label) + "</span>" +
+              "</div>" +
+              "<h3>" + escapeHtml(item.name) + "</h3>" +
+              '<div class="mine-meta">' + escapeHtml(item.spaceType) + " &bull; " + escapeHtml(item.levelRange) + "</div>" +
+              '<div class="ship-chips">' + shipsHtml + "</div>" +
+              '<ul class="detail-list">' +
+                "<li><strong>Top Systems:</strong> " + escapeHtml(item.systems.join(", ")) + "</li>" +
+                "<li><strong>Node Size:</strong> " + escapeHtml(item.nodeSize) + " (" + escapeHtml(item.richNode) + ")</li>" +
+                "<li><strong>Speed Crew:</strong> " + escapeHtml(item.crewSpeed) + "</li>" +
+                "<li><strong>Protected Crew:</strong> " + escapeHtml(item.crewProtected) + "</li>" +
+              "</ul>" +
+              '<div class="warn-tags">' + badgesHtml + "</div>" +
+              '<div class="tip-box">' + escapeHtml(item.tip) + "</div>" +
+            "</div>" +
+            '<div class="card-actions">' +
+              extraToolLink +
+              '<button type="button" class="dsm-discord-btn" onclick="copyRouteDiscord(\'' + escapeHtml(item.id) + '\')">Copy Route for Discord</button>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function copyRouteDiscord(itemId) {
+      var item = allResources.find(function (r) { return r.id === itemId; });
+      if (!item) return;
+      var shipNames = item.bestShips.map(function (s) { return s.name; }).join(" / ");
+      var msg =
+        "**STFC Mining Route — " + item.name + " (" + item.grade + ")**\n" +
+        "\u2022 **Best Ship(s):** " + shipNames + "\n" +
+        "\u2022 **Systems & Warp:** " + item.systems.slice(0, 3).join(", ") + " (Warp " + item.warpMin + "\u2013" + item.warpMax + ")\n" +
+        "\u2022 **Crew:** " + item.crewSpeed + "\n" +
+        "\u2022 **Full Galaxy Mining Atlas:** https://deepspacemechanics.github.io/stfc-mining-atlas/";
+      if (window.DSM && typeof window.DSM.copyForDiscord === "function") {
+        window.DSM.copyForDiscord(msg);
+      }
+    }
+
+    function formatHours(hours) {
+      if (!isFinite(hours) || hours <= 0) return "0m";
+      var totalMins = Math.round(hours * 60);
+      var h = Math.floor(totalMins / 60);
+      var m = totalMins % 60;
+      if (h === 0) return m + "m";
+      return h + "h " + (m < 10 ? "0" + m : m) + "m";
+    }
+
+    function updateOpcCalc() {
+      var rate = Math.max(1, Number(document.getElementById("opcRate").value) || 1);
+      var prot = Math.max(0, Number(document.getElementById("opcProtected").value) || 0);
+      var total = Math.max(1, Number(document.getElementById("opcTotalCargo").value) || 1);
+      var node = Math.max(1, Number(document.getElementById("opcNodeSize").value) || 1);
+
+      var opcHours = prot / rate;
+      var fullHours = total / rate;
+      var zeroHours = node / rate;
+      var riskAtZero = Math.max(0, Math.min(node, total) - prot);
+
+      document.getElementById("resOpcTime").textContent = formatHours(opcHours);
+      document.getElementById("resFullTime").textContent = formatHours(fullHours);
+      document.getElementById("resZeroTime").textContent = formatHours(zeroHours);
+      document.getElementById("resRiskUnits").textContent = Math.round(riskAtZero).toLocaleString();
+
+      var advice = document.getElementById("opcAdvice");
+      if (node <= prot) {
+        advice.innerHTML =
+          "<strong>Safe to Zero Node:</strong> Your Protected Cargo (" + prot.toLocaleString() +
+          ") covers the entire " + node.toLocaleString() + " node. You can clear the node in <strong>" +
+          formatHours(zeroHours) + "</strong> without ever going Over Protected Cargo.";
+      } else {
+        advice.innerHTML =
+          "<strong>Reset Before OPC:</strong> Your ship hits Protected Cargo in <strong>" + formatHours(opcHours) +
+          "</strong>, leaving <strong>" + Math.round(riskAtZero).toLocaleString() +
+          "</strong> units exposed if you stay until the node empties at " + formatHours(zeroHours) + ".";
+      }
+    }
+
+    function copyOpcDiscord() {
+      var rate = (Number(document.getElementById("opcRate").value) || 0).toLocaleString();
+      var opcT = document.getElementById("resOpcTime").textContent;
+      var fullT = document.getElementById("resFullTime").textContent;
+      var zeroT = document.getElementById("resZeroTime").textContent;
+      var msg =
+        "**STFC Miner OPC & Zero-Node Timer (" + rate + "/hr)**\n" +
+        "\u2022 **Safe Reset (Hits OPC):** **" + opcT + "**\n" +
+        "\u2022 **Full Cargo:** " + fullT + " | **Zero Node:** " + zeroT + "\n" +
+        "\u2022 **Galaxy Mining Atlas:** https://deepspacemechanics.github.io/stfc-mining-atlas/";
+      if (window.DSM && typeof window.DSM.copyForDiscord === "function") {
+        window.DSM.copyForDiscord(msg);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".preset-pill").forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        document.querySelectorAll(".preset-pill").forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        activePreset = pill.getAttribute("data-preset");
+        renderMiningGrid();
+      });
+    });
+
+    ["filterCategory", "filterGrade", "maxWarpInput", "warpCrewToggle", "searchInput"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", renderMiningGrid);
+      document.getElementById(id).addEventListener("change", renderMiningGrid);
+    });
+
+    ["opcRate", "opcProtected", "opcTotalCargo", "opcNodeSize"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateOpcCalc);
+    });
+
+    window.addEventListener("dsm:ops-changed", renderMiningGrid);
+
+    fetch("mining-systems.json")
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.resources)) {
+          allResources = data.resources;
+          renderMiningGrid();
+        }
+      })
+      .catch(function () {});
+
+    renderMiningGrid();
+    updateOpcCalc();
+  </script>
+  <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

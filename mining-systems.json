@@ -1,0 +1,649 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-09",
+  "resources": [
+    {
+      "id": "g1-mat",
+      "name": "1★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "1★ (G1)",
+      "gradeNum": 1,
+      "opsMin": 5,
+      "opsMax": 15,
+      "levelRange": "Lv 5–14",
+      "warpMin": 5,
+      "warpMax": 12,
+      "bestShips": [
+        {
+          "name": "ECS Fortunate",
+          "id": "ecs-fortunate",
+          "note": "Starter miner (Ops 5+)"
+        },
+        {
+          "name": "Envoy",
+          "id": "envoy",
+          "note": "Upgrade at Ops 14+"
+        }
+      ],
+      "crewSpeed": "T'Pring (C) + Stonn + Barot (or Cadet Scotty for warp reach)",
+      "crewProtected": "T'Pring (C) + Joaquin + Cadet Uhura",
+      "nodeSize": "3,000 – 12,000",
+      "richNode": "None (Standard nodes)",
+      "spaceType": "Starter Neutral Space",
+      "systems": [
+        "Elona (Lv 6, W5)",
+        "Rator (Lv 8, W6)",
+        "Zaurak (Lv 10, W8)",
+        "Kepler-018 (Lv 12, W10)",
+        "Astrida (Lv 14, W12)"
+      ],
+      "badges": [
+        "Starter Space",
+        "Zero Entry Req"
+      ],
+      "tip": "Use 1★ mining primarily for early station and research tutorials; transition to 2★ and 3★ nodes as soon as Ops 14–18 unlocks."
+    },
+    {
+      "id": "g2-mat",
+      "name": "2★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "2★ (G2)",
+      "gradeNum": 2,
+      "opsMin": 14,
+      "opsMax": 24,
+      "levelRange": "Lv 15–24",
+      "warpMin": 12,
+      "warpMax": 20,
+      "bestShips": [
+        {
+          "name": "Envoy",
+          "id": "envoy",
+          "note": "Core G2 workhorse (Ops 14+)"
+        },
+        {
+          "name": "NorthStar",
+          "id": "northstar",
+          "note": "Fast node clearer (Ops 18+)"
+        }
+      ],
+      "crewSpeed": "T'Pring (C) + Stonn + Barot",
+      "crewProtected": "T'Pring (C) + Joaquin + 1 of 11",
+      "nodeSize": "15,000 – 45,000",
+      "richNode": "None (Standard nodes)",
+      "spaceType": "Neutral & Early FKR Border",
+      "systems": [
+        "Opla (Lv 15, W12)",
+        "Lempo (Lv 17, W14)",
+        "Deneva (Lv 19, W16)",
+        "Rigel (Lv 21, W18)",
+        "Azha (Lv 23, W20)"
+      ],
+      "badges": [
+        "FKR Border",
+        "Zero Entry Req"
+      ],
+      "tip": "Keep your Envoy upgraded through Tier 7 so it can reach Warp 20 nodes and later scrap cleanly for 3★ parts."
+    },
+    {
+      "id": "g3-mat",
+      "name": "3★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "3★ (G3)",
+      "gradeNum": 3,
+      "opsMin": 25,
+      "opsMax": 40,
+      "levelRange": "Lv 25–39",
+      "warpMin": 24,
+      "warpMax": 65,
+      "bestShips": [
+        {
+          "name": "U.S.S. Antares",
+          "id": "uss-antares",
+          "note": "Best 3★ Gas (Ops 30+)"
+        },
+        {
+          "name": "K'Vort",
+          "id": "kvort",
+          "note": "Best 3★ Crystal (Ops 30+)"
+        },
+        {
+          "name": "Valkis",
+          "id": "valkis",
+          "note": "Best 3★ Ore (Ops 30+)"
+        },
+        {
+          "name": "NorthStar",
+          "id": "northstar",
+          "note": "Fast bridge miner (Ops 18–29)"
+        }
+      ],
+      "crewSpeed": "Match Captain to Node: T'Pring (Gas), Stonn (Ore), Barot (Crystal)",
+      "crewProtected": "Joaquin (C) + T'Pring + 1 of 11 (or Dupont below deck)",
+      "nodeSize": "50,000 – 250,000",
+      "richNode": "Higher-capacity nodes in Lv 35–39 systems",
+      "spaceType": "Federation / Klingon / Romulan Space",
+      "systems": [
+        "Groombridge (Lv 26, W24)",
+        "Beta Penthe (Lv 28, W28)",
+        "Risa (Lv 30, W32)",
+        "Narendra (Lv 33, W40)",
+        "Vendikar (Lv 36, W50)",
+        "Cheron (Lv 38, W60)",
+        "Toron (Lv 39, W65)"
+      ],
+      "badges": [
+        "FKR Space",
+        "RoE Hotspot"
+      ],
+      "tip": "Match your faction surveyor to the resource (Antares = Gas, K'Vort = Crystal, Valkis = Ore) for the massive class mining bonus."
+    },
+    {
+      "id": "g4-mat",
+      "name": "4★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "4★ (G4)",
+      "gradeNum": 4,
+      "opsMin": 40,
+      "opsMax": 50,
+      "levelRange": "Lv 40–50",
+      "warpMin": 75,
+      "warpMax": 185,
+      "bestShips": [
+        {
+          "name": "U.S.S. Hydra",
+          "id": "uss-hydra",
+          "note": "Best 4★ Gas (Ops 41+)"
+        },
+        {
+          "name": "B'Chor",
+          "id": "bchor",
+          "note": "Best 4★ Crystal (Ops 41+)"
+        },
+        {
+          "name": "Vorta Vor",
+          "id": "vorta-vor",
+          "note": "Best 4★ Ore (Ops 41+)"
+        }
+      ],
+      "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (Unimatrix Twelve)",
+      "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Dupont & Tuvok below deck",
+      "nodeSize": "300,000 – 1,200,000",
+      "richNode": "Large Deep Space nodes in Lv 46–50 systems",
+      "spaceType": "Deep Space FKR",
+      "systems": [
+        "Sorenle (Lv 41, W75)",
+        "Pella (Lv 43, W90)",
+        "Lorillia (Lv 45, W110)",
+        "Solon (Lv 46, W125)",
+        "B'Moth (Lv 48, W150)",
+        "Gorgon (Lv 49, W165)",
+        "Morska (Lv 50, W185)"
+      ],
+      "badges": [
+        "Deep Space",
+        "FKR Space"
+      ],
+      "tip": "Prioritize your 4★ Faction Surveyor's Warp Drive early so you can reach Lv 46+ Deep Space systems where nodes are less crowded."
+    },
+    {
+      "id": "g5-mat",
+      "name": "5★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "5★ (G5)",
+      "gradeNum": 5,
+      "opsMin": 51,
+      "opsMax": 60,
+      "levelRange": "Lv 51–60",
+      "warpMin": 210,
+      "warpMax": 540,
+      "bestShips": [
+        {
+          "name": "Nova",
+          "id": "nova",
+          "note": "Early G5 bridge miner (Ops 52+)"
+        },
+        {
+          "name": "U.S.S. Beatty",
+          "id": "uss-beatty",
+          "note": "Best 5★ Gas (Ops 58+)"
+        },
+        {
+          "name": "Mow'ga",
+          "id": "mowga",
+          "note": "Best 5★ Crystal (Ops 58+)"
+        },
+        {
+          "name": "Vrax",
+          "id": "vrax",
+          "note": "Best 5★ Ore (Ops 58+)"
+        }
+      ],
+      "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (or Resource Captain + 4/11 + 11/11)",
+      "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Tuvok & Dupont below deck",
+      "nodeSize": "1,500,000 – 6,000,000",
+      "richNode": "High-yield G5 nodes in Lv 56–60 systems",
+      "spaceType": "G5 Deep Space FKR",
+      "systems": [
+        "Sullis (Lv 51, W210)",
+        "Buhari (Lv 53, W250)",
+        "Axo'Tee (Lv 55, W310)",
+        "Sadell (Lv 56, W360)",
+        "Tholia (Lv 58, W440)",
+        "Romii (Lv 60, W540)"
+      ],
+      "badges": [
+        "G5 Space",
+        "FKR Space"
+      ],
+      "tip": "Nova carries Ops 52–57 mining smoothly before your Ops 58 faction surveyors (Beatty, Mow'ga, Vrax) unlock."
+    },
+    {
+      "id": "g6-mat",
+      "name": "6★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "6★ (G6)",
+      "gradeNum": 6,
+      "opsMin": 61,
+      "opsMax": 70,
+      "levelRange": "Lv 61–70",
+      "warpMin": 600,
+      "warpMax": 1350,
+      "bestShips": [
+        {
+          "name": "Selkie",
+          "id": "selkie",
+          "note": "Early G6 bridge miner (Ops 61+)"
+        },
+        {
+          "name": "U.S.S. Newgrange",
+          "id": "uss-newgrange",
+          "note": "Best 6★ Gas (Ops 68+)"
+        },
+        {
+          "name": "Grishnar",
+          "id": "grishnar",
+          "note": "Best 6★ Crystal (Ops 68+)"
+        },
+        {
+          "name": "Divitae",
+          "id": "divitae",
+          "note": "Best 6★ Ore (Ops 68+)"
+        }
+      ],
+      "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11",
+      "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Max Protected Cargo below deck",
+      "nodeSize": "8,000,000 – 25,000,000",
+      "richNode": "Sigma G6 nodes",
+      "spaceType": "Sigma / G6 FKR Space",
+      "systems": [
+        "Sigma Frontier (Lv 61, W600)",
+        "Khitomer Sigma (Lv 64, W820)",
+        "Vulcan Sigma (Lv 67, W1080)",
+        "Rator Sigma (Lv 70, W1350)"
+      ],
+      "badges": [
+        "Sigma Space",
+        "G6 Refinery"
+      ],
+      "tip": "Keep Selkie tiering alongside your G6 Sigma refinery pulls until Ops 68 faction surveyors take over."
+    },
+    {
+      "id": "g7-mat",
+      "name": "7★ Ore, Gas & Crystal",
+      "category": "Standard Materials",
+      "grade": "7★ (G7)",
+      "gradeNum": 7,
+      "opsMin": 71,
+      "opsMax": 80,
+      "levelRange": "Lv 71–80",
+      "warpMin": 1500,
+      "warpMax": 2400,
+      "bestShips": [
+        {
+          "name": "Aphelion",
+          "id": "aphelion",
+          "note": "Official G7 Rare Survey (Ops 71+)"
+        }
+      ],
+      "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11",
+      "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Tuvok & Dupont below deck",
+      "nodeSize": "30,000,000+",
+      "richNode": "The Veil & The Margins high-capacity nodes",
+      "spaceType": "The Veil & The Margins (G7)",
+      "systems": [
+        "The Veil Border (Lv 71, W1500)",
+        "The Veil Core (Lv 75, W1900)",
+        "The Margins Frontier (Lv 78, W2200)",
+        "The Margins Deep (Lv 80, W2400)"
+      ],
+      "badges": [
+        "The Veil: Ship-Only Entry",
+        "No Station Housing in Veil"
+      ],
+      "tip": "The Veil has no station housing and can only be entered by ships via Galaxy View—check protected cargo before overnight runs."
+    },
+    {
+      "id": "base-rss",
+      "name": "Parsteel, Tritanium & Dilithium",
+      "category": "Base Resources",
+      "grade": "Base RSS",
+      "gradeNum": 0,
+      "opsMin": 5,
+      "opsMax": 80,
+      "levelRange": "Lv 5–60",
+      "warpMin": 5,
+      "warpMax": 400,
+      "bestShips": [
+        {
+          "name": "ECS Horizon",
+          "id": "ecs-horizon",
+          "note": "Dedicated early Dilithium/RSS (Ops 24+)"
+        },
+        {
+          "name": "Envoy",
+          "id": "envoy",
+          "note": "Early Tritanium & Parsteel (Ops 14+)"
+        },
+        {
+          "name": "U.S.S. Hydra / B'Chor / Vorta Vor",
+          "id": "uss-hydra",
+          "note": "High-capacity G4+ surveyors"
+        }
+      ],
+      "crewSpeed": "Stonn (C) + T'Pring + Barot (or K'Bisch for Dilithium)",
+      "crewProtected": "Joaquin (C) + T'Pring + Dupont below deck",
+      "nodeSize": "10,000 – 50,000,000+",
+      "richNode": "Deep Space Dilithium & Tritanium nodes",
+      "spaceType": "Neutral & FKR Space",
+      "systems": [
+        "Astrida (Parsteel/Trit, W12)",
+        "Deneva (Dilithium, W16)",
+        "Groombridge (Lv 26, W24)",
+        "Lorillia (Deep Space RSS, W110)"
+      ],
+      "badges": [
+        "Station & Research RSS",
+        "Zero Entry Req"
+      ],
+      "tip": "Dilithium nodes start around Level 20; use high-warp surveyors in Deep Space when station generators fall behind."
+    },
+    {
+      "id": "raw-lat",
+      "name": "Raw Latinum",
+      "category": "Specialty Loops",
+      "grade": "Standard / Rich",
+      "gradeNum": 3,
+      "opsMin": 23,
+      "opsMax": 45,
+      "levelRange": "Lv 23–35",
+      "warpMin": 18,
+      "warpMax": 45,
+      "bestShips": [
+        {
+          "name": "Ferengi D'Vor",
+          "id": "dvor",
+          "note": "Essential Latinum miner (Ops 23+)"
+        }
+      ],
+      "crewSpeed": "Arrock (C) + Quark + 10 of 11",
+      "crewProtected": "Quark (C) + T'Pring + 1 of 11 (Keep Fess OFF bridge)",
+      "nodeSize": "25,000 – 75,000",
+      "richNode": "1 Rich 2x-rate node per Latinum system",
+      "spaceType": "Neutral & Mid-FKR Space",
+      "systems": [
+        "Barnard's Star (Lv 23, W18)",
+        "Yoria-3 (Lv 27, W25)",
+        "Kito (Lv 30, W32)",
+        "Imra (Lv 33, W38)",
+        "Suliban (Lv 35, W45)"
+      ],
+      "badges": [
+        "1 Rich 2x Node",
+        "RoE Hotspot"
+      ],
+      "tip": "Never put Fess on the bridge if your server hunts OPC—his ability shrinks Protected Cargo. Tier your D'Vor to T6–T9 for D'Vor Feesha."
+    },
+    {
+      "id": "c-lat",
+      "name": "Concentrated Latinum (C-Lat)",
+      "category": "Specialty Loops",
+      "grade": "4★ Specialty",
+      "gradeNum": 4,
+      "opsMin": 35,
+      "opsMax": 80,
+      "levelRange": "Lv 36–55",
+      "warpMin": 38,
+      "warpMax": 320,
+      "bestShips": [
+        {
+          "name": "D'Vor Feesha",
+          "id": "dvor-feesha",
+          "note": "Unlocked via D'Vor T6–T9 scrap (Ops 35+)"
+        }
+      ],
+      "crewSpeed": "Arrock (C) + Quark + 10 of 11",
+      "crewProtected": "Quark (C) + T'Pring + 1 of 11 (Avoid Fess)",
+      "nodeSize": "60,000 – 987,840",
+      "richNode": "7 standard + 1 Rich 2x node per system (25 systems total)",
+      "spaceType": "25 Concentrated Latinum Systems",
+      "systems": [
+        "Zaurak C-Lat (Lv 36, W38)",
+        "Mid-Tier C-Lat (Lv 41–43, W70–80)",
+        "Deep C-Lat (Lv 44–49, W110–160)",
+        "G5 C-Lat (Lv 51–53, W205–255)",
+        "Tarna (Lv 55, W320)"
+      ],
+      "badges": [
+        "Requires C-Lat Scanners Research",
+        "22h Refinery Loop"
+      ],
+      "tip": "Use our dedicated Concentrated Latinum Planner for exact OPC reset timers across all 25 systems up to Tarna."
+    },
+    {
+      "id": "isogen",
+      "name": "Raw Isogen (1★, 2★ & 3★)",
+      "category": "Specialty Loops",
+      "grade": "1★–3★ Isogen",
+      "gradeNum": 3,
+      "opsMin": 25,
+      "opsMax": 80,
+      "levelRange": "Territory Tier 1–3",
+      "warpMin": 25,
+      "warpMax": 120,
+      "bestShips": [
+        {
+          "name": "Meridian",
+          "id": "meridian",
+          "note": "Dedicated Isogen miner (Ops 25+)"
+        }
+      ],
+      "crewSpeed": "T'Pring (C) + Stonn + Barot (with Meridian refits)",
+      "crewProtected": "Joaquin (C) + T'Pring + 1 of 11 + Dupont below deck",
+      "nodeSize": "100,000 – 2,500,000+",
+      "richNode": "Tier 3 Origin / Core territories hold 3★ Isogen",
+      "spaceType": "Alliance Territory Capture Space",
+      "systems": [
+        "Tier 1 Territory (1★ Isogen, W25+)",
+        "Tier 2 Territory (2★ Isogen, W45+)",
+        "Tier 3 Core Territory (3★ Isogen, W80+)"
+      ],
+      "badges": [
+        "Territory Control Required",
+        "Services & Research"
+      ],
+      "tip": "Isogen nodes can only be mined when your alliance holds the territory (or during open takeover windows). Refines into Iso-Resin & Iso-Emulsion."
+    },
+    {
+      "id": "transogen",
+      "name": "Transogen (3★–6★)",
+      "category": "Specialty Loops",
+      "grade": "3★–6★ (C/U/R)",
+      "gradeNum": 5,
+      "opsMin": 30,
+      "opsMax": 80,
+      "levelRange": "Lv 30–65",
+      "warpMin": 30,
+      "warpMax": 700,
+      "bestShips": [
+        {
+          "name": "Serene Squall",
+          "id": "serene-squall",
+          "note": "Dedicated Transogen miner (Ops 30+)"
+        }
+      ],
+      "crewSpeed": "SNW D'Chok (C) + overall mining speed officers",
+      "crewProtected": "SNW D'Chok (C) + Joaquin + T'Pring + Dupont below deck",
+      "nodeSize": "150,000 – 5,000,000+",
+      "richNode": "Higher-grade Uncommon & Rare Transogen pockets",
+      "spaceType": "Transogen Frontier Systems",
+      "systems": [
+        "3★ Transogen Systems (Lv 30–39)",
+        "4★ Transogen Systems (Lv 40–50)",
+        "5★ Transogen Systems (Lv 51–60)",
+        "6★ Transogen Systems (Lv 61+)"
+      ],
+      "badges": [
+        "Transogen Frontier",
+        "Artifact & Exocomp Loop"
+      ],
+      "tip": "Match system grade to your Serene Squall tier so you pull Common, Uncommon, and Rare Transogen for daily refinery bundles."
+    },
+    {
+      "id": "mycelium",
+      "name": "Mycelium Spores",
+      "category": "Specialty Loops",
+      "grade": "Spore Loop",
+      "gradeNum": 3,
+      "opsMin": 21,
+      "opsMax": 80,
+      "levelRange": "Lv 21–45",
+      "warpMin": 20,
+      "warpMax": 95,
+      "bestShips": [
+        {
+          "name": "U.S.S. Discovery",
+          "id": "uss-discovery",
+          "note": "Required for Mycelium nodes (Ops 21+)"
+        }
+      ],
+      "crewSpeed": "Paul Stamets (C) + Hugh Culber + Sylvia Tilly",
+      "crewProtected": "Paul Stamets (C) + Joaquin + T'Pring",
+      "nodeSize": "12,000 – 80,000",
+      "richNode": "Higher-level Mycelial systems yield faster spore rates",
+      "spaceType": "Mycelial Network Systems",
+      "systems": [
+        "Mycelial Border (Lv 21, W20)",
+        "Mycelial Mid-Zone (Lv 30, W40)",
+        "Mycelial Deep Zone (Lv 40+, W85)"
+      ],
+      "badges": [
+        "Discovery Exclusive",
+        "Instant Jump Fuel"
+      ],
+      "tip": "Fuels Discovery's instant Summon/Jump ability and weekly Anomalous Phenomena refinery pulls."
+    },
+    {
+      "id": "augment-data",
+      "name": "Corrupted & Decoded Data",
+      "category": "Specialty Loops",
+      "grade": "Augment Data",
+      "gradeNum": 2,
+      "opsMin": 18,
+      "opsMax": 60,
+      "levelRange": "Lv 18–38",
+      "warpMin": 15,
+      "warpMax": 55,
+      "bestShips": [
+        {
+          "name": "Botany Bay",
+          "id": "botany-bay",
+          "note": "Dedicated Augment Data miner (Ops 18+)"
+        }
+      ],
+      "crewSpeed": "Joaquin (C) + Otto + T'Pring",
+      "crewProtected": "Joaquin (C) + Otto + 1 of 11",
+      "nodeSize": "18,000 – 120,000",
+      "richNode": "Decoded Data nodes in deeper Augment systems",
+      "spaceType": "Augment Space",
+      "systems": [
+        "Yarda (Corrupted, Lv 18, W15)",
+        "P'Jem Augment (Corrupted, Lv 24, W24)",
+        "Kati (Decoded, Lv 30, W36)",
+        "Rainsford (Decoded, Lv 36, W50)"
+      ],
+      "badges": [
+        "Augment Hostile Aggro",
+        "Independent Archive Loop"
+      ],
+      "tip": "Expect automatic hostile spawns in Augment space—use Joaquin as Captain to maximize data mining speed and cargo protection."
+    },
+    {
+      "id": "anomaly-samples",
+      "name": "Anomaly Samples (Standard & Chaotic)",
+      "category": "Specialty Loops",
+      "grade": "Delta Loop",
+      "gradeNum": 4,
+      "opsMin": 34,
+      "opsMax": 80,
+      "levelRange": "Lv 34–54",
+      "warpMin": 40,
+      "warpMax": 240,
+      "bestShips": [
+        {
+          "name": "U.S.S. Voyager",
+          "id": "uss-voyager",
+          "note": "Dedicated Delta Quadrant miner (Ops 34+)"
+        }
+      ],
+      "crewSpeed": "Chakotay / Neelix / Tuvok (Voyager mining synergy) or 3/11 + 4/11 + 11/11",
+      "crewProtected": "Tuvok (C) + Joaquin + 1 of 11",
+      "nodeSize": "40,000 – 350,000",
+      "richNode": "Chaotic Anomaly nodes in deeper Delta systems",
+      "spaceType": "Delta Quadrant",
+      "systems": [
+        "Delta Entry (Standard, Lv 34, W40)",
+        "Hirogen Sector (Standard/Chaotic, Lv 42, W95)",
+        "Species 8472 Border (Chaotic, Lv 50+, W190)"
+      ],
+      "badges": [
+        "Delta Quadrant",
+        "Voyager Refinery"
+      ],
+      "tip": "Pair Anomaly mining with Voyager hostile summons in the same Delta Quadrant trip to save warp tokens."
+    },
+    {
+      "id": "trellium",
+      "name": "Raw Trellium-A & Trellium-D",
+      "category": "Specialty Loops",
+      "grade": "Thermian Loop",
+      "gradeNum": 4,
+      "opsMin": 40,
+      "opsMax": 80,
+      "levelRange": "Lv 40–60",
+      "warpMin": 75,
+      "warpMax": 420,
+      "bestShips": [
+        {
+          "name": "NSEA Protector",
+          "id": "nsea-protector",
+          "note": "Dedicated Thermian miner (Ops 40+)"
+        }
+      ],
+      "crewSpeed": "3 of 11 (C) + 4 of 11 + 11 of 11 (or Jason Nesmith / Thermian synergy)",
+      "crewProtected": "3 of 11 (C) + 4 of 11 + 11 of 11 + Dupont below deck",
+      "nodeSize": "80,000 – 1,000,000",
+      "richNode": "Trellium-D nodes in higher-tier Thermian systems",
+      "spaceType": "Thermian / NSEA Space",
+      "systems": [
+        "Thermian Border (Trellium-A, Lv 40, W75)",
+        "Thermian Core (Trellium-A/D, Lv 48, W160)",
+        "Deep Thermian (Trellium-D, Lv 56+, W340)"
+      ],
+      "badges": [
+        "Thermian Space",
+        "NSEA Protector Loop"
+      ],
+      "tip": "Mine Trellium-A and Trellium-D in alternating runs to keep both Thermian refinery chest pulls running daily."
+    }
+  ]
+}
